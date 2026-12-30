@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning Analytics Dashboard — AI-LT-008</title>
+  <style>
+    :root {
+      --bg1: #eef2ff;
+      --bg2: #f0fdf4;
+      --primary: #4f46e5;
+      --secondary: #0891b2;
+      --accent: #10b981;
+      --warn: #f59e0b;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1) 0%, #ffffff 50%, var(--bg2) 100%);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-3px); }
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #4f46e5, #0891b2);
+      color: #fff;
+      padding: 26px 30px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(79, 70, 229, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      animation: fadeSlideUp 0.55s ease-out;
+    }
+
+    .hero h1 { font-size: 1.75rem; margin-bottom: 6px; letter-spacing: -0.3px; }
+    .hero p  { font-size: 0.95rem; opacity: 0.92; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      animation: floatBadge 3s ease-in-out infinite;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--primary);
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--primary), var(--secondary));
+      color: #fff;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      border-left: 5px solid var(--primary);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: fadeSlideUp 0.6s ease-out both;
+    }
+
+    .kpi:nth-child(2) { border-left-color: #0891b2; animation-delay: 0.06s; }
+    .kpi:nth-child(3) { border-left-color: #10b981; animation-delay: 0.12s; }
+    .kpi:nth-child(4) { border-left-color: #8b5cf6; animation-delay: 0.18s; }
+    .kpi:nth-child(5) { border-left-color: #f59e0b; animation-delay: 0.24s; }
+
+    .kpi:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.11);
+    }
+
+    .kpi .label { font-size: 0.82rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi .value { font-size: 1.65rem; font-weight: 800; color: var(--text); margin-top: 6px; }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      animation: fadeSlideUp 0.65s ease-out both;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .card:hover { box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1); }
+    .card h2 { font-size: 1.18rem; color: #312e81; margin-bottom: 14px; }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    select {
+      padding: 9px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    select:focus { border-color: var(--primary); }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .pill.green { background: #ecfdf5; color: #065f46; }
+    .pill.amber { background: #fffbeb; color: #92400e; }
+
+    .insights-list { list-style: none; display: grid; gap: 10px; }
+    .insights-list li {
+      background: linear-gradient(90deg, #f8fafc, #eef2ff);
+      border-left: 4px solid var(--primary);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease;
+    }
+    .insights-list li:hover { transform: translateX(4px); }
+
+    .chart-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-top: 8px;
+      transition: transform 0.25s ease;
+    }
+    .chart-img:hover { transform: scale(1.01); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.94rem;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background: #eef2ff;
+      color: #312e81;
+      font-weight: 700;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div>
+        <span class="badge">Task AI-LT-008 • DAS018459</span>
+        <h1>AI Learning Analytics Dashboard</h1>
+        <p>Interactive student progress tracking, subject analytics, trend curves & automated insights.</p>
+      </div>
+      <a class="btn" href="/download-report">Download TXT Report</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="label">Total Students</div><div class="value">{{ overall.students }}</div></div>
+      <div class="kpi"><div class="label">Days Tracked</div><div class="value">{{ overall.days }}</div></div>
+      <div class="kpi"><div class="label">Avg Performance</div><div class="value">{{ overall.avg_perf }}%</div></div>
+      <div class="kpi"><div class="label">Avg Engagement</div><div class="value">{{ overall.avg_eng }}%</div></div>
+      <div class="kpi"><div class="label">Avg Study Time</div><div class="value">{{ overall.avg_time }}m</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Student Progress Explorer</h2>
+      <form method="POST" class="filter-row">
+        <label for="student_id"><strong>Select Student:</strong></label>
+        <select name="student_id" id="student_id">
+          {% for sid in students %}
+            <option value="{{ sid }}" {% if sid == selected_student %}selected{% endif %}>{{ sid }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">View Progress</button>
+      </form>
+
+      {% if summary %}
+      <div class="pill-row">
+        <span class="pill">Avg Performance: {{ summary.avg_performance }}%</span>
+        <span class="pill">Avg Engagement: {{ summary.avg_engagement }}%</span>
+        <span class="pill green">Best Subject: {{ summary.best_subject }}</span>
+        <span class="pill amber">Needs Focus: {{ summary.weakest_subject }}</span>
+        <span class="pill">Total Study Time: {{ summary.total_time }} mins</span>
+      </div>
+      {% endif %}
+
+      <img class="chart-img" src="/charts/{{ student_chart_file }}" alt="Student Progress Chart" />
+    </div>
+
+    <div class="card">
+      <h2>AI-Generated Key Insights</h2>
+      <ul class="insights-list">
+        {% for item in insights %}
+          <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Subject-Wise Analytics & Correlation Matrix</h2>
+      <img class="chart-img" src="/charts/subject_analytics.png" alt="Subject Analytics" />
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Avg Performance (%)</th>
+            <th>Avg Engagement (%)</th>
+            <th>Avg Time Spent (mins)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in subject_table %}
+          <tr>
+            <td><strong>{{ row.subject }}</strong></td>
+            <td>{{ row.performance }}%</td>
+            <td>{{ row.engagement }}%</td>
+            <td>{{ row.time_spent }} min</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Engagement & Study Time Trends (30 Days)</h2>
+      <img class="chart-img" src="/charts/engagement_trend.png" alt="Engagement Trend" />
+    </div>
+
+    <div class="footer">
+      Built by Sabareeswaran N (DAS018459) • Data Alcott Systems Internship (AI-LT-008)
+    </div>
+  </div>
+</body>
+</html>
